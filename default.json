@@ -4,6 +4,7 @@
     "Use the `deps:` commit prefix with no scope. Ignore commits by the Flagsmith engineering bot."
   ],
   "extends": [":semanticCommitTypeAll(deps)", ":semanticCommitScopeDisabled"],
+  "commitMessageLowerCase": "never",
   "gitIgnoredAuthors": [
     "flagsmith-engineering[bot]@users.noreply.github.com",
     "216534828+flagsmith-engineering[bot]@users.noreply.github.com"

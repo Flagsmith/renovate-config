@@ -1,0 +1,45 @@
+# Flagsmith Renovate presets
+
+Shared [Renovate](https://docs.renovatebot.com/) configuration for Flagsmith repositories.
+
+## Choose a preset
+
+| Preset | Use it for | Effect |
+| --- | --- | --- |
+| `github>Flagsmith/renovate-config` | A repository with its own update policy | Sets the `deps:` commit prefix with no scope. Ignores commits by the Flagsmith engineering bot. |
+| `github>Flagsmith/renovate-config:security-only` | Most repositories | Applies the defaults. Opens pull requests for security fixes only. |
+| `github>Flagsmith/renovate-config:sdk` | SDK clients | Applies `security-only`. Also updates the SDK spec and git submodules. |
+
+## Use a preset
+
+Add `renovate.json` to the root of your repository.
+
+```json
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["github>Flagsmith/renovate-config:security-only"]
+}
+```
+
+## Override a preset
+
+Add your own settings after `extends`. Renovate applies your `packageRules` after the rules of the preset, so your rules win. This example turns on updates for one package.
+
+```json
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["github>Flagsmith/renovate-config:sdk"],
+	"packageRules": [
+		{
+			"matchPackageNames": ["flagsmith-flag-engine"],
+			"enabled": true
+		}
+	]
+}
+```
+
+## Change a preset
+
+A change to a preset reaches every repository that extends the preset. Open a pull request. The `Validate presets` check must pass before you merge.
+
+If a preset extends one of Renovate's own presets, list `github>Flagsmith/renovate-config` last. Renovate's `config:recommended` preset sets its own commit prefix, and the later entry wins.

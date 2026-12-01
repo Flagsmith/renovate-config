@@ -1,0 +1,21 @@
+name: Validate presets
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: >
+          npx --yes --package renovate -- renovate-config-validator --strict
+          default.json security-only.json sdk.json renovate.json

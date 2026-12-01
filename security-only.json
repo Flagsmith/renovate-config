@@ -1,0 +1,10 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "Apply the Flagsmith defaults. Open pull requests for security fixes only."
+  ],
+  "extends": [
+    "security:only-security-updates",
+    "github>Flagsmith/renovate-config"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "Use the `deps:` commit prefix with no scope. Ignore commits by the Flagsmith engineering bot."
+  ],
+  "extends": [":semanticCommitTypeAll(deps)", ":semanticCommitScopeDisabled"],
+  "gitIgnoredAuthors": [
+    "flagsmith-engineering[bot]@users.noreply.github.com",
+    "216534828+flagsmith-engineering[bot]@users.noreply.github.com"
+  ]
+}

@@ -1,9 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": [
-    "Use the `deps:` commit prefix with no scope. Ignore commits by the Flagsmith engineering bot."
+    "Use the `deps:` commit prefix with no scope. Pin GitHub Actions to commit SHAs. Ignore commits by the Flagsmith engineering bot."
   ],
-  "extends": [":semanticCommitTypeAll(deps)", ":semanticCommitScopeDisabled"],
+  "extends": [
+    ":semanticCommitTypeAll(deps)",
+    ":semanticCommitScopeDisabled",
+    "helpers:pinGitHubActionDigests"
+  ],
   "semanticCommits": "enabled",
   "commitMessageLowerCase": "never",
   "gitIgnoredAuthors": [

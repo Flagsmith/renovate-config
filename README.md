@@ -6,7 +6,7 @@ Shared [Renovate](https://docs.renovatebot.com/) configuration for Flagsmith rep
 
 | Preset | Use it for | Effect |
 | --- | --- | --- |
-| `github>Flagsmith/renovate-config` | A repository with its own update policy | Sets the `deps:` commit prefix with no scope. Ignores commits by the Flagsmith engineering bot. |
+| `github>Flagsmith/renovate-config` | A repository with its own update policy | Sets the `deps:` commit prefix with no scope. Pins GitHub Actions to commit SHAs. Ignores commits by the Flagsmith engineering bot. |
 | `github>Flagsmith/renovate-config:security-only` | Most repositories | Applies the defaults. Opens pull requests for security fixes only. |
 | `github>Flagsmith/renovate-config:sdk` | SDK clients | Applies `security-only`. Also updates the SDK spec and git submodules. |
 

@@ -6,7 +6,7 @@ Shared [Renovate](https://docs.renovatebot.com/) configuration for Flagsmith rep
 
 | Preset | Use it for | Effect |
 | --- | --- | --- |
-| `github>Flagsmith/renovate-config` | A repository with its own update policy | Sets the `deps:` commit prefix with no scope. Pins GitHub Actions to commit SHAs. Ignores commits by the Flagsmith engineering bot. |
+| `github>Flagsmith/renovate-config` | A repository with its own update policy | Sets the `deps:` commit prefix with no scope. Pins GitHub Actions to commit SHAs. Merges security fixes automatically, unless the fix is a major version. Ignores commits by the Flagsmith engineering bot. |
 | `github>Flagsmith/renovate-config:security-only` | Most repositories | Applies the defaults. Opens pull requests for security fixes only. |
 | `github>Flagsmith/renovate-config:sdk` | SDK clients | Applies `security-only`. Also updates the SDK spec and git submodules. |
 
@@ -33,6 +33,27 @@ Add your own settings after `extends`. Renovate applies your `packageRules` afte
 		{
 			"matchPackageNames": ["flagsmith-flag-engine"],
 			"enabled": true
+		}
+	]
+}
+```
+
+## Automatic merges
+
+Renovate merges a security fix by itself when the fix is not a major version and every check passes. For a repository with no checks, see [Absence of tests](https://docs.renovatebot.com/key-concepts/automerge/#absence-of-tests) in the Renovate documentation.
+
+If the repository requires an approving review, the [renovate-approve](https://github.com/apps/renovate-approve) app must be installed. Without it, the pull request waits for a person.
+
+To keep every merge manual, for example where a merge starts a deployment, add this rule.
+
+```json
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["github>Flagsmith/renovate-config:security-only"],
+	"packageRules": [
+		{
+			"matchPackageNames": ["*"],
+			"automerge": false
 		}
 	]
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": [
-    "Use the `deps:` commit prefix with no scope. Pin GitHub Actions to commit SHAs. Ignore commits by the Flagsmith engineering bot."
+    "Use the `deps:` commit prefix with no scope. Pin GitHub Actions to commit SHAs. Merge security fixes automatically, unless the fix is a major version. Ignore commits by the Flagsmith engineering bot."
   ],
   "extends": [
     ":semanticCommitTypeAll(deps)",
@@ -13,5 +13,14 @@
   "gitIgnoredAuthors": [
     "flagsmith-engineering[bot]@users.noreply.github.com",
     "216534828+flagsmith-engineering[bot]@users.noreply.github.com"
+  ],
+  "packageRules": [
+    {
+      "description": "Merge security fixes automatically, unless the fix is a major version. Renovate merges only after every check passes.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "matchJsonata": ["isVulnerabilityAlert = true"],
+      "automerge": true,
+      "platformAutomerge": false
+    }
   ]
 }

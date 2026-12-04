@@ -40,7 +40,7 @@ Add your own settings after `extends`. Renovate applies your `packageRules` afte
 
 ## Automatic merges
 
-Renovate merges a security fix by itself when the fix is not a major version and every check passes. A repository with no checks gets no automatic merges.
+Renovate merges a security fix by itself when the fix is not a major version and every check passes. For a repository with no checks, see [Absence of tests](https://docs.renovatebot.com/key-concepts/automerge/#absence-of-tests) in the Renovate documentation.
 
 If the repository requires an approving review, the [renovate-approve](https://github.com/apps/renovate-approve) app must be installed. Without it, the pull request waits for a person.
 

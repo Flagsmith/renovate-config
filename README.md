@@ -42,7 +42,7 @@ Add your own settings after `extends`. Renovate applies your `packageRules` afte
 
 Renovate merges a security fix by itself when the fix is not a major version and every check passes. For a repository with no checks, see [Absence of tests](https://docs.renovatebot.com/key-concepts/automerge/#absence-of-tests) in the Renovate documentation.
 
-If the repository requires an approving review, the [renovate-approve](https://github.com/apps/renovate-approve) app must be installed. Without it, the pull request waits for a person.
+If the repository requires an approving review, cubic gives it. The approval rules are in [Flagsmith/cubic-config](https://github.com/Flagsmith/cubic-config). If cubic does not approve, the pull request waits for a person.
 
 To keep every merge manual, for example where a merge starts a deployment, add this rule.
 

@@ -1,10 +1,20 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": [
-    "Apply the Flagsmith defaults. Open pull requests for security fixes only."
+    "Apply the Flagsmith defaults. Open pull requests for security fixes only, plus a monthly pull request to refresh pinned Docker digests."
   ],
   "extends": [
     "security:only-security-updates",
     "github>Flagsmith/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "A pinned digest that is never refreshed freezes the image, and an ageing base image raises no vulnerability alert of its own. Batched to one pull request a month so the pins stay current without a steady trickle.",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["pinDigest", "digest"],
+      "enabled": true,
+      "groupName": "Docker images",
+      "schedule": ["on the first day of the month"]
+    }
   ]
 }

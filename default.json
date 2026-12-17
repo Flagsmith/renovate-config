@@ -1,12 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": [
-    "Use the `deps:` commit prefix with no scope. Pin GitHub Actions to commit SHAs. Merge security fixes automatically, unless the fix is a major version. Ignore commits by the Flagsmith engineering bot."
+    "Use the `deps:` commit prefix with no scope. Pin GitHub Actions and Docker images to immutable digests. Merge security fixes automatically, unless the fix is a major version. Ignore commits by the Flagsmith engineering bot."
   ],
   "extends": [
     ":semanticCommitTypeAll(deps)",
     ":semanticCommitScopeDisabled",
-    "helpers:pinGitHubActionDigests"
+    "helpers:pinGitHubActionDigests",
+    "docker:pinDigests"
   ],
   "semanticCommits": "enabled",
   "commitMessageLowerCase": "never",

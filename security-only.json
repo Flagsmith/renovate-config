@@ -14,7 +14,7 @@
       "matchUpdateTypes": ["pinDigest", "digest"],
       "enabled": true,
       "groupName": "Docker images",
-      "schedule": ["before 3am on the first day of the month"]
+      "schedule": ["on the first day of the month"]
     }
   ]
 }

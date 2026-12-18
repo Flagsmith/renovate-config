@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "Update direct Go module dependencies and tidy go.mod afterwards. Combine with another preset. Indirect dependencies stay disabled: a major update to one only adds an unused /vN module, as its new import path is in someone else's code."
+  ],
+  "postUpdateOptions": ["gomodTidy"],
+  "packageRules": [
+    {
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["require"],
+      "enabled": true
+    }
+  ]
+}
